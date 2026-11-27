@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EcoCalc Solar | Portal Integral de Energía Solar Térmica</title>
+  <title>EcoCalc Solar | Portal Integral de Calentadores Solares</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: #f0f4f8; color: #1e293b; overflow-x: hidden; }
@@ -18,7 +18,7 @@
       padding: 14px 24px;
     }
     .nav-container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -34,7 +34,7 @@
       cursor: pointer;
     }
     .brand span { color: #f97316; }
-    
+
     .hamburger-btn {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -44,7 +44,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      transition: background 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
     .hamburger-btn:hover { background: #ffedd5; border-color: #f97316; }
     .hamburger-btn .bar {
@@ -52,10 +52,9 @@
       height: 3px;
       background-color: #0f172a;
       border-radius: 2px;
-      transition: 0.3s;
     }
 
-    /* Menú Desplegable (Drawer) */
+    /* Menú Desplegable */
     .nav-menu {
       position: fixed;
       top: 0;
@@ -88,16 +87,16 @@
       cursor: pointer;
     }
     .close-btn:hover { color: white; }
-    .nav-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .nav-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .nav-links li button {
       width: 100%;
       text-align: left;
       background: transparent;
       border: none;
       color: #cbd5e1;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.2s;
@@ -116,31 +115,28 @@
     .overlay.show { display: block; }
 
     /* --- CONTENEDOR PRINCIPAL Y VISTAS --- */
-    .main-wrapper { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
-    .page-section { display: none; animation: fadeIn 0.4s ease; }
+    .main-wrapper { max-width: 1120px; margin: 0 auto; padding: 28px 20px; }
+    .page-section { display: none; animation: fadeIn 0.35s ease; }
     .page-section.active-section { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* --- CARRUSEL DE IMÁGENES / ARTÍCULOS --- */
+    /* --- CARRUSEL --- */
     .hero-carousel {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       background: #0f172a;
     }
-    .carousel-track {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-    }
+    .carousel-track { display: flex; transition: transform 0.5s ease-in-out; }
     .carousel-slide {
       min-width: 100%;
-      height: 400px;
+      height: 390px;
       position: relative;
       display: flex;
       align-items: flex-end;
-      padding: 40px;
+      padding: 36px 56px;
       background-size: cover;
       background-position: center;
     }
@@ -148,14 +144,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 15%, rgba(15, 23, 42, 0.3) 100%);
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 15%, rgba(15, 23, 42, 0.35) 100%);
     }
-    .slide-content {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-      color: white;
-    }
+    .slide-content { position: relative; z-index: 2; max-width: 680px; color: white; }
     .slide-tag {
       display: inline-block;
       background: #f97316;
@@ -167,8 +158,8 @@
       margin-bottom: 10px;
       text-transform: uppercase;
     }
-    .slide-content h2 { font-size: 1.9rem; margin-bottom: 10px; line-height: 1.2; }
-    .slide-content p { color: #cbd5e1; font-size: 1rem; margin-bottom: 18px; }
+    .slide-content h2 { font-size: 1.85rem; margin-bottom: 10px; line-height: 1.2; }
+    .slide-content p { color: #e2e8f0; font-size: 0.98rem; margin-bottom: 16px; }
     .slide-btn {
       background: #ffffff;
       color: #0f172a;
@@ -185,21 +176,19 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.55);
       color: white;
       border: none;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       cursor: pointer;
       z-index: 5;
-      transition: background 0.2s;
     }
     .carousel-btn:hover { background: #f97316; }
-    .carousel-btn.prev { left: 16px; }
-    .carousel-btn.next { right: 16px; }
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
 
     .carousel-dots {
       position: absolute;
@@ -213,12 +202,12 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.45);
       cursor: pointer;
     }
     .dot.active { background: #f97316; width: 24px; border-radius: 6px; }
 
-    /* --- TARJETAS DE ACCESO RÁPIDO EN PRINCIPAL --- */
+    /* --- TARJETAS GENERALES --- */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -230,11 +219,9 @@
       padding: 24px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
       border-top: 4px solid #f97316;
-      transition: transform 0.2s;
     }
-    .info-card:hover { transform: translateY(-4px); }
     .info-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #0f172a; }
-    .info-card p { font-size: 0.9rem; color: #475569; margin-bottom: 16px; line-height: 1.5; }
+    .info-card p { font-size: 0.9rem; color: #475569; margin-bottom: 14px; line-height: 1.5; }
     .link-btn {
       background: none;
       border: none;
@@ -244,14 +231,22 @@
       font-size: 0.9rem;
     }
 
-    /* --- SECCIÓN BLOG TÉCNICO --- */
-    .section-title { text-align: center; margin-bottom: 30px; }
+    /* --- BLOG --- */
+    .section-title { text-align: center; margin-bottom: 28px; }
     .section-title h2 { font-size: 1.9rem; color: #0f172a; }
     .section-title p { color: #64748b; margin-top: 6px; }
+    .blog-category-title {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #fed7aa;
+    }
+    .blog-category-title:first-of-type { margin-top: 0; }
     .blog-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
     .blog-card {
       background: white;
@@ -261,13 +256,14 @@
       display: flex;
       flex-direction: column;
     }
-    .blog-img { height: 180px; background-size: cover; background-position: center; }
-    .blog-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
-    .blog-body h3 { font-size: 1.2rem; margin-bottom: 10px; color: #0f172a; }
-    .blog-body p { font-size: 0.92rem; color: #475569; line-height: 1.6; margin-bottom: 16px; }
-    .blog-tips { background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #334155; border-left: 3px solid #f97316; margin-top: auto; }
+    .blog-img { height: 170px; background-size: cover; background-position: center; }
+    .blog-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .blog-tag { font-size: 0.72rem; font-weight: 700; color: #ea580c; text-transform: uppercase; margin-bottom: 6px; }
+    .blog-body h3 { font-size: 1.15rem; margin-bottom: 8px; color: #0f172a; }
+    .blog-body p { font-size: 0.9rem; color: #475569; line-height: 1.55; margin-bottom: 14px; }
+    .blog-tips { background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 0.84rem; color: #334155; border-left: 3px solid #f97316; margin-top: auto; line-height: 1.45; }
 
-    /* --- SECCIÓN SERVICIOS --- */
+    /* --- SERVICIOS CON DETALLE ("POR QUÉ IMPORTA") --- */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -278,21 +274,71 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      text-align: center;
+      display: flex;
+      flex-direction: column;
     }
-    .service-icon { font-size: 2.5rem; margin-bottom: 12px; }
-    .service-card h3 { margin-bottom: 10px; color: #0f172a; }
-    .service-card p { font-size: 0.9rem; color: #475569; margin-bottom: 16px; }
+    .service-icon { font-size: 2.3rem; margin-bottom: 10px; }
+    .service-card h3 { margin-bottom: 8px; color: #0f172a; font-size: 1.15rem; }
+    .service-card p { font-size: 0.9rem; color: #475569; margin-bottom: 14px; line-height: 1.5; }
+    .detail-toggle-btn {
+      margin-top: auto;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .detail-toggle-btn:hover { background: #ffedd5; }
+    .service-why {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .service-why.open { display: block; }
 
-    /* --- SECCIÓN SOLAR CALC (TU CALCULADORA) --- */
+    /* --- SOLAR CALC Y FORMULARIOS --- */
     .calc-container { max-width: 600px; margin: 0 auto; transition: max-width 0.4s ease; }
     .calc-container.wide { max-width: 850px; }
     .card { background: #ffffff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); }
     .card h2 { font-size: 1.2rem; margin-bottom: 18px; color: #0f172a; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
-    .form-group { margin-bottom: 16px; }
+    .form-group { margin-bottom: 15px; }
     .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #f97316; }
+
+    .extra-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .extra-box-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-inline:last-child { margin-bottom: 0; }
+    .check-inline input { width: 16px; height: 16px; accent-color: #f97316; }
+
     .btn-primary {
       width: 100%; padding: 12px; background: linear-gradient(135deg, #f97316, #ea580c);
       color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
@@ -320,9 +366,16 @@
     .bar-fill.green { background: #22c55e; }
     .eco-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 12px; border-radius: 8px; font-size: 0.88rem; color: #065f46; margin-top: 14px; }
 
+    /* --- NOSOTROS --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
     @media (max-width: 650px) {
-      .carousel-slide { height: 340px; padding: 24px; }
-      .slide-content h2 { font-size: 1.4rem; }
+      .carousel-slide { height: 340px; padding: 24px 48px; }
+      .slide-content h2 { font-size: 1.35rem; }
       .metrics-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -333,7 +386,7 @@
   <nav class="navbar">
     <div class="nav-container">
       <div class="brand" onclick="navigateTo('principal')">
-        ☀️ EcoCalc <span>Solar</span>
+        🌡️ EcoCalc <span>Solar</span>
       </div>
       <button class="hamburger-btn" id="openMenuBtn" aria-label="Abrir menú">
         <span class="bar"></span>
@@ -347,7 +400,7 @@
   <div class="overlay" id="menuOverlay"></div>
   <aside class="nav-menu" id="navDrawer">
     <div class="menu-header">
-      <strong>Menú Principal</strong>
+      <strong>Menú EcoCalc</strong>
       <button class="close-btn" id="closeMenuBtn">&times;</button>
     </div>
     <ul class="nav-links">
@@ -355,50 +408,51 @@
       <li><button class="nav-item" data-target="blog" onclick="navigateTo('blog')">📰 Blog Técnico</button></li>
       <li><button class="nav-item" data-target="servicios" onclick="navigateTo('servicios')">🛠️ Servicios</button></li>
       <li><button class="nav-item" data-target="calc" onclick="navigateTo('calc')">🧮 Solar Calc</button></li>
+      <li><button class="nav-item" data-target="nosotros" onclick="navigateTo('nosotros')">🏢 Nosotros</button></li>
       <li><button class="nav-item" data-target="contacto" onclick="navigateTo('contacto')">📩 Contacto</button></li>
     </ul>
   </aside>
 
   <div class="main-wrapper">
 
-    <!-- 1. SECCIÓN PRINCIPAL (CARRUSEL + RESUMEN) -->
+    <!-- 1. SECCIÓN PRINCIPAL -->
     <section id="sec-principal" class="page-section active-section">
       <div class="hero-carousel">
         <div class="carousel-track" id="carouselTrack">
           <!-- Slide 1: Mantenimiento -->
-          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80');">
+          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80');">
             <div class="slide-content">
-              <span class="slide-tag">Guía Técnica #1</span>
+              <span class="slide-tag">Mantenimiento Térmico</span>
               <h2>Mantenimiento Preventivo del Calentador Solar</h2>
-              <p>Aprende cómo drenar el sarro acumulado, limpiar los tubos al vacío y revisar el ánodo de magnesio para duplicar la vida útil de tu equipo.</p>
-              <button class="slide-btn" onclick="navigateTo('blog')">Leer artículo completo →</button>
+              <p>Elimina sedimentos de sarro, limpia los tubos al vacío y revisa el ánodo de magnesio para conservar el rendimiento térmico.</p>
+              <button class="slide-btn" onclick="navigateTo('blog')">Ir al artículo →</button>
             </div>
           </div>
           <!-- Slide 2: Fugas de agua -->
-          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=80');">
+          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=1200&q=80');">
             <div class="slide-content">
-              <span class="slide-tag">Eficiencia Hídrica</span>
-              <h2>Pérdidas por Fugas de Agua y Empaques</h2>
-              <p>Un goteo constante en el jarro de aire o en los sellos de silicón desperdicia miles de litros y enfría tu termotanque durante la noche.</p>
-              <button class="slide-btn" onclick="navigateTo('blog')">Detectar y evitar fugas →</button>
+              <span class="slide-tag">Control Hidráulico</span>
+              <h2>Pérdidas por Fugas de Agua y Sellos</h2>
+              <p>Detecta goteos en empaques, jarros de aire y conexiones antes de que desperdicien agua o enfríen tu depósito.</p>
+              <button class="slide-btn" onclick="navigateTo('blog')">Ver guía de fugas →</button>
             </div>
           </div>
           <!-- Slide 3: Recomendaciones de uso -->
-          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80');">
+          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80');">
             <div class="slide-content">
-              <span class="slide-tag">Ahorro Inteligente</span>
+              <span class="slide-tag">Uso Eficiente</span>
               <h2>Recomendaciones de Uso Diario</h2>
-              <p>Optimiza el aprovechamiento de la radiación solar regulando tus válvulas mezcladoras y ajustando tus hábitos de ducha.</p>
-              <button class="slide-btn" onclick="navigateTo('blog')">Ver recomendaciones →</button>
+              <p>Aprovecha mejor el agua caliente acumulada con hábitos sencillos en ducha, lavado y mezcla de temperaturas.</p>
+              <button class="slide-btn" onclick="navigateTo('blog')">Leer recomendaciones →</button>
             </div>
           </div>
           <!-- Slide 4: Precauciones / Qué NO hacer -->
-          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1200&q=80');">
+          <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80');">
             <div class="slide-content">
-              <span class="slide-tag">⚠️ Seguridad y Cuidado</span>
-              <h2>Precauciones: Qué NO Hacer en tu Calentador</h2>
-              <p>Evita el choque térmico por llenar tubos calientes en vacío y conoce por qué nunca debes obstruir el jarro de aire.</p>
-              <button class="slide-btn" onclick="navigateTo('blog')">Revisar advertencias →</button>
+              <span class="slide-tag">⚠️ Precauciones Operativas</span>
+              <h2>Qué NO Hacer en tu Calentador Solar</h2>
+              <p>Evita choques térmicos, bloqueos en el jarro de aire y presiones indebidas que dañan tubos y termotanques.</p>
+              <button class="slide-btn" onclick="navigateTo('blog')">Revisar precauciones →</button>
             </div>
           </div>
         </div>
@@ -409,19 +463,19 @@
 
       <div class="quick-grid">
         <div class="info-card">
-          <h3>🧮 Dimensionamiento Exacto</h3>
-          <p>Calcula cuántos tubos y litros necesita tu hogar y en cuánto tiempo recuperas tu inversión.</p>
-          <button class="link-btn" onclick="navigateTo('calc')">Ir a Solar Calc →</button>
+          <h3>🧮 Solar Calc</h3>
+          <p>Estima la capacidad en litros y tubos, el ahorro anual y el retorno de inversión para tu hogar.</p>
+          <button class="link-btn" onclick="navigateTo('calc')">Abrir calculadora →</button>
         </div>
         <div class="info-card">
-          <h3>🛠️ Mantenimiento y Soporte</h3>
-          <p>Conoce nuestros protocolos de lavado interno, cambio de empaques y diagnóstico térmico.</p>
-          <button class="link-btn" onclick="navigateTo('servicios')">Ver Servicios →</button>
+          <h3>🛠️ Servicios Técnicos</h3>
+          <p>Conoce qué incluye cada servicio y por qué es clave para evitar fallas o gastos mayores.</p>
+          <button class="link-btn" onclick="navigateTo('servicios')">Explorar servicios →</button>
         </div>
         <div class="info-card">
-          <h3>📚 Base de Conocimiento</h3>
-          <p>Consulta nuestras guías prácticas sobre prevención de sarro, fugas y seguridad operativa.</p>
-          <button class="link-btn" onclick="navigateTo('blog')">Explorar Blog →</button>
+          <h3>🏢 Sobre EcoCalc</h3>
+          <p>Conoce el enfoque del proyecto, su evolución y cómo apoyamos la toma de decisiones térmicas.</p>
+          <button class="link-btn" onclick="navigateTo('nosotros')">Conocer más →</button>
         </div>
       </div>
     </section>
@@ -429,17 +483,71 @@
     <!-- 2. SECCIÓN BLOG TÉCNICO -->
     <section id="sec-blog" class="page-section">
       <div class="section-title">
-        <h2>Blog Técnico y Guías de Cuidado</h2>
-        <p>Información esencial de ingeniería térmica para maximizar el rendimiento de tu equipo</p>
+        <h2>Blog Técnico y Guías de Calentadores Solares</h2>
+        <p>Artículos prácticos sobre operación, selección, ahorro y diagnóstico de sistemas solares térmicos</p>
       </div>
+
+      <h3 class="blog-category-title">Cuidado, Fugas y Precauciones</h3>
       <div class="blog-grid">
         <article class="blog-card">
-          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="blog-body">
-            <h3>1. Mantenimiento del Calentador Solar</h3>
-            <p>El agua dura contiene minerales que se sedimentan en el fondo del termotanque y dentro de los tubos de borosilicato, creando una capa aislante que reduce la transferencia de calor.</p>
+            <span class="blog-tag">Mantenimiento</span>
+            <h3>Mantenimiento del Calentador Solar</h3>
+            <p>Los depósitos minerales del agua se acumulan en el fondo del tanque y reducen la transferencia térmica y el volumen útil.</p>
             <div class="blog-tips">
-              <strong>Protocolo recomendado:</strong> Realizar drenado por la válvula inferior cada 6 meses y reemplazar la barra de magnesio (ánodo de sacrificio) anualmente para evitar la corrosión del acero inoxidable.
+              <strong>Clave:</strong> Purgar sedimentos periódicamente y revisar el ánodo de magnesio ayuda a proteger el interior del tanque.
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Fugas de Agua</span>
+            <h3>Pérdidas por Fugas de Agua</h3>
+            <p>Goteos en empaques resecos, uniones roscadas o jarros de aire provocan pérdidas de agua caliente, humedad en losa y menor rendimiento.</p>
+            <div class="blog-tips">
+              <strong>Clave:</strong> Atiende cualquier goteo a tiempo; el agua fría de reposición enfría la mezcla disponible en el tanque.
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Uso Diario</span>
+            <h3>Recomendaciones de Uso del Calentador Solar</h3>
+            <p>Dosificar el agua caliente y evitar abrir la llave caliente sin necesidad alarga la disponibilidad térmica a lo largo del día.</p>
+            <div class="blog-tips">
+              <strong>Clave:</strong> Evita dejar mezcladoras en posición tibia/caliente cuando solo requieres agua fría.
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Seguridad</span>
+            <h3>Precauciones: Qué NO Hacer</h3>
+            <p>Ciertos errores de operación dañan componentes críticos de forma irreversible.</p>
+            <div class="blog-tips">
+              <strong>Evita:</strong> Llenar tubos calientes en vacío a pleno sol, obstruir el jarro de aire o meter alta presión en equipos de baja presión.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="blog-category-title">Tecnología, Presión y Respaldo</h3>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Tecnología</span>
+            <h3>Tubos al Vacío vs. Calentadores Planos</h3>
+            <p>Los tubos al vacío ofrecen alto aislamiento térmico y buen desempeño en mañanas frías; los planos destacan por su robustez estructural y estética.</p>
+            <div class="blog-tips">
+              <strong>Cuándo conviene cada uno:</strong> Tubos al vacío para alta eficiencia térmica residencial; planos para aplicaciones donde se busca mayor resistencia mecánica o integración específica.
             </div>
           </div>
         </article>
@@ -447,35 +555,74 @@
         <article class="blog-card">
           <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="blog-body">
-            <h3>2. Pérdidas por Fugas de Agua</h3>
-            <p>Las fugas suelen ocurrir en los empaques guardapolvo de silicón por resequedad solar, o por rebosamiento en el jarro de aire cuando falla el flotador del tinaco o la válvula check.</p>
+            <span class="blog-tag">Hidráulica</span>
+            <h3>Presión Alta vs. Baja: Tinaco o Presurizador</h3>
+            <p>Los equipos de gravedad trabajan con tinaco elevado; los de alta presión soportan líneas presurizadas o sistemas con hidroneumático.</p>
             <div class="blog-tips">
-              <strong>Impacto energético:</strong> Una fuga continua obliga a que entre agua fría constantemente al tanque, haciendo que el sistema pierda hasta un 40% de su temperatura acumulada.
+              <strong>Clave:</strong> Verifica la presión de trabajo de tu red antes de elegir para evitar fugas o colapso del tanque.
             </div>
           </div>
         </article>
 
         <article class="blog-card">
-          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="blog-body">
-            <h3>3. Recomendaciones de Uso Óptimo</h3>
-            <p>Un termotanque bien aislado conserva el agua caliente hasta por 48 a 72 horas. Sin embargo, la forma en que distribuyes el consumo diario define su eficiencia real.</p>
+            <span class="blog-tag">Respaldo Térmico</span>
+            <h3>Respaldo en Días Nublados o Frío</h3>
+            <p>En días de baja radiación o alta demanda, un calentador de paso o eléctrico puede actuar como respaldo para asegurar temperatura constante.</p>
             <div class="blog-tips">
-              <strong>Buenas prácticas:</strong> Abre primero la llave de agua fría y regula poco a poco con la caliente; evita dejar llaves monomando en posición intermedia cuando solo buscas agua fría.
+              <strong>Clave:</strong> Configurar bien el respaldo evita que el boiler encienda de más cuando el agua solar ya viene precalentada.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="blog-category-title">Ahorro, Finanzas y Diagnóstico</h3>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Finanzas</span>
+            <h3>Retorno de Inversión frente a Gas LP o Natural</h3>
+            <p>El tiempo de recuperación depende de tu gasto mensual en combustible, el tamaño del equipo y el porcentaje de ahorro real alcanzado.</p>
+            <div class="blog-tips">
+              <strong>Clave:</strong> Quienes gastan más en gas LP o electricidad suelen recuperar su inversión más rápido.
             </div>
           </div>
         </article>
 
         <article class="blog-card">
-          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1470246973918-29a93221c455?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="blog-body">
-            <h3>4. Precauciones: Qué NO Hacer</h3>
-            <p>La mayoría de las fallas graves en calentadores solares se deben a errores de operación o instalaciones hidráulicas incorrectas.</p>
+            <span class="blog-tag">Estacionalidad</span>
+            <h3>Ahorro Real por Temporada</h3>
+            <p>El rendimiento varía entre días soleados, temporadas de lluvias y meses fríos debido a la radiación disponible y la temperatura del agua de entrada.</p>
             <div class="blog-tips">
-              <strong>Prohibido:</strong><br>
-              • Llenar el equipo a mediodía si estuvo vacío (el choque térmico revienta los tubos).<br>
-              • Tapar o poner válvula de cierre en el jarro de aire.<br>
-              • Conectar hidroneumáticos en equipos de baja presión (gravedad).
+              <strong>Clave:</strong> Evalúa el ahorro en un ciclo anual completo, no solo en una semana de verano.
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Compra Inteligente</span>
+            <h3>Errores Costosos al Comprar</h3>
+            <p>Elegir un equipo muy pequeño deja sin agua caliente; sobredimensionarlo encarece la inversión sin beneficio proporcional.</p>
+            <div class="blog-tips">
+              <strong>Clave:</strong> Revisa litros reales, espesor de materiales, garantía y condiciones de instalación en la cotización.
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="blog-body">
+            <span class="blog-tag">Diagnóstico</span>
+            <h3>Señales de Falla: Agua Tibia o Fugas</h3>
+            <p>Si el agua no calienta lo suficiente o notas humedad, puede haber sarro, fugas, aire atrapado o mal dimensionamiento.</p>
+            <div class="blog-tips">
+              <strong>Clave:</strong> Revisa primero si hay fugas visibles, sombras sobre los tubos o válvulas mal abiertas antes de desarmar.
             </div>
           </div>
         </article>
@@ -485,29 +632,48 @@
     <!-- 3. SECCIÓN SERVICIOS -->
     <section id="sec-servicios" class="page-section">
       <div class="section-title">
-        <h2>Servicios Especializados</h2>
-        <p>Soluciones técnicas integrales para instalaciones solares térmicas residenciales</p>
+        <h2>Servicios Técnicos</h2>
+        <p>Haz clic en cada servicio para conocer por qué es importante y qué problema previene</p>
       </div>
       <div class="services-grid">
         <div class="service-card">
           <div class="service-icon">🧼</div>
-          <h3>Lavado y Desincrustación</h3>
-          <p>Drenado completo del termotanque, limpieza interna de tubos al vacío y extracción de sedimentos calcáreos.</p>
+          <h3>Mantenimiento y Limpieza</h3>
+          <p>Purga de sedimentos, limpieza de superficie captadora y revisión general del sistema.</p>
+          <button class="detail-toggle-btn" onclick="toggleServiceWhy('why1', this)">Por qué es importante +</button>
+          <div class="service-why" id="why1">
+            <strong>¿Por qué importa?</strong> El sarro y la suciedad actúan como aislante: reducen la capacidad útil del tanque y obligan a usar respaldo más seguido. Hacerlo a tiempo evita taponamientos y alarga la vida útil del equipo.
+          </div>
         </div>
+
         <div class="service-card">
           <div class="service-icon">🔧</div>
-          <h3>Reparación de Fugas y Sellos</h3>
-          <p>Sustitución de empaques de silicón de alta temperatura, válvulas check, jarros de aire y aislamiento de tubería.</p>
+          <h3>Detección y Reparación de Fugas</h3>
+          <p>Revisión de empaques, conexiones, jarro de aire y líneas de alimentación.</p>
+          <button class="detail-toggle-btn" onclick="toggleServiceWhy('why2', this)">Por qué es importante +</button>
+          <div class="service-why" id="why2">
+            <strong>¿Por qué importa?</strong> Una fuga constante desperdicia agua, enfría el agua caliente acumulada y puede provocar filtraciones o daños estructurales en la losa o techo.
+          </div>
         </div>
+
         <div class="service-card">
           <div class="service-icon">🛡️</div>
-          <h3>Cambio de Ánodo de Magnesio</h3>
-          <p>Instalación de barra de sacrificio nueva para proteger el tanque interno contra la oxidación galvánica.</p>
+          <h3>Revisión de Ánodo y Componentes</h3>
+          <p>Inspección de barra de magnesio, empaques de silicón y elementos de control.</p>
+          <button class="detail-toggle-btn" onclick="toggleServiceWhy('why3', this)">Por qué es importante +</button>
+          <div class="service-why" id="why3">
+            <strong>¿Por qué importa?</strong> El ánodo de magnesio absorbe procesos de corrosión que de otro modo atacarían el tanque. Cambiarlo a tiempo es mucho más barato que reemplazar todo el termotanque.
+          </div>
         </div>
+
         <div class="service-card">
-          <div class="service-icon">☀️</div>
-          <h3>Instalación y Reubicación</h3>
-          <p>Montaje estructural con orientación Sur óptima, inclinación según latitud y conexión hidráulica termofusionada.</p>
+          <div class="service-icon">📐</div>
+          <h3>Diagnóstico e Instalación</h3>
+          <p>Evaluación de demanda, orientación, presión hidráulica y montaje correcto.</p>
+          <button class="detail-toggle-btn" onclick="toggleServiceWhy('why4', this)">Por qué es importante +</button>
+          <div class="service-why" id="why4">
+            <strong>¿Por qué importa?</strong> Una mala orientación, sombra o conexión hidráulica deficiente hace que un buen equipo rinda por debajo de lo esperado desde el primer día.
+          </div>
         </div>
       </div>
     </section>
@@ -515,8 +681,8 @@
     <!-- 4. SECCIÓN SOLAR CALC -->
     <section id="sec-calc" class="page-section">
       <div class="section-title">
-        <h2>Solar Calc • Dimensionamiento Térmico</h2>
-        <p>Calcula la capacidad ideal, ahorro económico y reducción de emisiones de tu sistema</p>
+        <h2>Solar Calc</h2>
+        <p>Dimensionamiento estimado de calentador solar, ahorro económico e impacto ambiental</p>
       </div>
 
       <div id="calcContainer" class="calc-container">
@@ -528,11 +694,19 @@
             <input type="number" id="personas" min="1" max="15" value="4">
           </div>
           <div class="form-group">
-            <label for="combustible">Sistema actual:</label>
+            <label for="calentadorActual">Tipo de calentador actual:</label>
+            <select id="calentadorActual">
+              <option value="paso">Calentador de paso</option>
+              <option value="deposito" selected>Calentador de depósito / boiler tradicional</option>
+              <option value="ninguno">Sin calentador / uso directo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="combustible">Fuente energética actual:</label>
             <select id="combustible">
               <option value="gas_lp">Gas LP (Cilindro / Estacionario)</option>
               <option value="gas_nat">Gas Natural</option>
-              <option value="electrico">Boiler Eléctrico</option>
+              <option value="electrico">Eléctrico</option>
             </select>
           </div>
           <div class="form-group">
@@ -540,13 +714,26 @@
             <input type="number" id="gasto" min="100" step="50" value="500">
           </div>
           <div class="form-group">
-            <label for="uso">Hábito de uso de agua caliente:</label>
+            <label for="uso">Hábito de uso de agua caliente (ducha/base):</label>
             <select id="uso">
               <option value="38">Moderado (38 L/persona)</option>
               <option value="45" selected>Estándar (45 L/persona)</option>
               <option value="55">Alto (55 L/persona)</option>
             </select>
           </div>
+
+          <div class="extra-box">
+            <span class="extra-box-title">Ajustes adicionales de consumo (opcional):</span>
+            <label class="check-inline">
+              <input type="checkbox" id="extraTrastes">
+              Usa agua caliente o lavavajillas para lavar trastes (+5 L/persona)
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="extraLavadora">
+              Usa agua caliente en lavadora (+5 L/persona)
+            </label>
+          </div>
+
           <button id="btnCalcular" class="btn-primary">Calcular Ahorro y Equipo</button>
         </div>
 
@@ -565,7 +752,7 @@
               <span class="m-value" id="resCosto">$8,900 MXN</span>
             </div>
             <div class="metric-card green">
-              <span class="m-title">Ahorro Anual (70% prom.)</span>
+              <span class="m-title">Ahorro Anual Estimado</span>
               <span class="m-value" id="resAhorroAnual">$4,200 MXN</span>
             </div>
             <div class="metric-card">
@@ -595,39 +782,61 @@
       </div>
     </section>
 
-    <!-- 5. SECCIÓN CONTACTO -->
+    <!-- 5. SECCIÓN NOSOTROS -->
+    <section id="sec-nosotros" class="page-section">
+      <div class="section-title">
+        <h2>Acerca de EcoCalc Solar</h2>
+        <p>Enfoque de ingeniería energética aplicado al aprovechamiento solar térmico</p>
+      </div>
+      <div class="about-grid">
+        <div class="info-card">
+          <h3>🎯 Propósito del Proyecto</h3>
+          <p>Facilitar el entendimiento técnico, el buen uso y el dimensionamiento preliminar de calentadores solares para hogares, reduciendo errores comunes y desperdicio energético.</p>
+        </div>
+        <div class="info-card">
+          <h3>📈 Evolución y Antecedentes</h3>
+          <p>Inició como una calculadora de dimensionamiento y ahorro térmico, y evolucionó hacia un portal integral con guías técnicas, diagnóstico y servicios.</p>
+        </div>
+        <div class="info-card">
+          <h3>🔬 Criterio Técnico</h3>
+          <p>Los cálculos y recomendaciones se apoyan en consumos diarios de referencia, porcentajes de sustitución térmica y análisis de retorno económico.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECCIÓN CONTACTO -->
     <section id="sec-contacto" class="page-section">
       <div class="section-title">
-        <h2>Contacto y Asesoría Técnica</h2>
-        <p>¿Necesitas diagnóstico de fugas, mantenimiento o instalación? Escríbenos</p>
+        <h2>Contacto y Asesoría</h2>
+        <p>Escríbenos para dudas técnicas, revisión de fugas, mantenimiento o cotizaciones</p>
       </div>
       <div class="card" style="max-width: 600px; margin: 0 auto;">
         <form id="contactForm" onsubmit="enviarContacto(event)">
           <div class="form-group">
             <label>Nombre completo:</label>
-            <input type="text" required placeholder="Ej. Carlos Mendoza">
+            <input type="text" required placeholder="Ej. Valeria Ramírez">
           </div>
           <div class="form-group">
-            <label>Correo electrónico o WhatsApp:</label>
+            <label>Correo electrónico o teléfono:</label>
             <input type="text" required placeholder="ejemplo@correo.com">
           </div>
           <div class="form-group">
-            <label>Servicio de interés:</label>
+            <label>Motivo de contacto:</label>
             <select>
-              <option>Mantenimiento preventivo / lavado</option>
-              <option>Reparación de fuga de agua</option>
-              <option>Cotización de equipo nuevo</option>
-              <option>Asesoría técnica general</option>
+              <option>Mantenimiento y limpieza</option>
+              <option>Revisión de fuga de agua</option>
+              <option>Dimensionamiento / cotización</option>
+              <option>Información general del proyecto</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Describe brevemente tu situación:</label>
-            <textarea rows="3" placeholder="Ej. Mi calentador gotea por el tubo superior..."></textarea>
+            <label>Mensaje:</label>
+            <textarea rows="3" placeholder="Cuéntanos qué necesitas o qué duda tienes..."></textarea>
           </div>
-          <button type="submit" class="btn-primary">Enviar Solicitud</button>
+          <button type="submit" class="btn-primary">Enviar Mensaje</button>
         </form>
         <div id="contactSuccess" style="display:none; margin-top:16px; background:#f0fdf4; color:#15803d; padding:12px; border-radius:8px; text-align:center; font-weight:600;">
-          ✅ ¡Mensaje registrado con éxito! Un asesor técnico se pondrá en contacto contigo.
+          ✅ ¡Mensaje enviado! Gracias por comunicarte con EcoCalc Solar.
         </div>
       </div>
     </section>
@@ -635,20 +844,15 @@
   </div>
 
   <script>
-    /* --- LÓGICA DEL MENÚ DE TRES BARRAS --- */
+    /* --- MENÚ DE TRES BARRAS --- */
     const openMenuBtn = document.getElementById('openMenuBtn');
     const closeMenuBtn = document.getElementById('closeMenuBtn');
     const navDrawer = document.getElementById('navDrawer');
     const menuOverlay = document.getElementById('menuOverlay');
 
     function toggleMenu(open) {
-      if (open) {
-        navDrawer.classList.add('open');
-        menuOverlay.classList.add('show');
-      } else {
-        navDrawer.classList.remove('open');
-        menuOverlay.classList.remove('show');
-      }
+      navDrawer.classList.toggle('open', open);
+      menuOverlay.classList.toggle('show', open);
     }
 
     openMenuBtn.addEventListener('click', () => toggleMenu(true));
@@ -658,7 +862,7 @@
     function navigateTo(sectionId) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-section'));
       document.getElementById('sec-' + sectionId).classList.add('active-section');
-      
+
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active-link', btn.dataset.target === sectionId);
       });
@@ -667,7 +871,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* --- LÓGICA DEL CARRUSEL --- */
+    /* --- CARRUSEL --- */
     const track = document.getElementById('carouselTrack');
     const slides = document.querySelectorAll('.carousel-slide');
     const dotsContainer = document.getElementById('carouselDots');
@@ -695,11 +899,16 @@
 
     document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentSlide + 1));
     document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentSlide - 1));
+    setInterval(() => goToSlide(currentSlide + 1), 6500);
 
-    // Auto-avance cada 6 segundos
-    setInterval(() => goToSlide(currentSlide + 1), 6000);
+    /* --- SERVICIOS: POR QUÉ IMPORTA --- */
+    function toggleServiceWhy(id, btn) {
+      const box = document.getElementById(id);
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? 'Ocultar detalle -' : 'Por qué es importante +';
+    }
 
-    /* --- LÓGICA DE SOLAR CALC --- */
+    /* --- SOLAR CALC --- */
     const catalogoEquipos = [
       { litros: 100, tubos: 10, costo: 5800 },
       { litros: 120, tubos: 12, costo: 6500 },
@@ -718,7 +927,10 @@
       const personas = parseInt(document.getElementById('personas').value) || 1;
       const combustible = document.getElementById('combustible').value;
       const gastoMensual = parseFloat(document.getElementById('gasto').value) || 0;
-      const litrosPersona = parseInt(document.getElementById('uso').value) || 45;
+      let litrosPersona = parseInt(document.getElementById('uso').value) || 45;
+
+      if (document.getElementById('extraTrastes').checked) litrosPersona += 5;
+      if (document.getElementById('extraLavadora').checked) litrosPersona += 5;
 
       const demandaDiaria = personas * litrosPersona;
       let equipoSeleccionado = catalogoEquipos[catalogoEquipos.length - 1];
@@ -749,7 +961,7 @@
       const arbolesEquivalentes = Math.max(1, Math.round(co2Evitado / 22));
 
       document.getElementById('resEquipo').textContent = `${equipoSeleccionado.litros} Litros (${equipoSeleccionado.tubos} Tubos)`;
-      document.getElementById('resLitros').textContent = `Demanda diaria estimada: ${demandaDiaria} L/día`;
+      document.getElementById('resLitros').textContent = `Demanda diaria estimada: ${demandaDiaria} L/día (${litrosPersona} L/persona)`;
       document.getElementById('resCosto').textContent = `${formatoMoneda(equipoSeleccionado.costo)} MXN`;
       document.getElementById('resAhorroAnual').textContent = `${formatoMoneda(ahorroAnual)} MXN`;
       document.getElementById('resPayback').textContent = textoPayback || "N/A";
@@ -774,7 +986,6 @@
     document.getElementById('btnCalcular').addEventListener('click', ejecutarCalculo);
     document.getElementById('btnVolver').addEventListener('click', volverAlFormulario);
 
-    /* --- FORMULARIO CONTACTO --- */
     function enviarContacto(e) {
       e.preventDefault();
       document.getElementById('contactSuccess').style.display = 'block';
