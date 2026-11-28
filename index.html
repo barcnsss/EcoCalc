@@ -928,11 +928,11 @@
     <section id="sec-contacto" class="page-section">
       <div class="section-title">
         <h2>Contacto Directo</h2>
-        <p>Envía tu consulta por correo electrónico o contáctanos vía WhatsApp</p>
+        <p>Envía tu consulta por correo electrónico para mantenimiento, diagnóstico o cotizaciones</p>
       </div>
       <div class="card" style="max-width: 600px; margin: 0 auto;">
         <form id="contactForm" onsubmit="enviarContacto(event)">
-          <!-- Reemplaza TU_ACCESS_KEY_AQUI con tu llave gratuita de web3forms.com -->
+          <!-- Reemplaza TU_ACCESS_KEY_AQUI con tu llave de Web3Forms -->
           <input type="hidden" name="access_key" value="TU_ACCESS_KEY_AQUI">
           <input type="hidden" name="subject" value="Nueva consulta desde EcoCalc Solar">
           <div class="form-group">
@@ -958,14 +958,11 @@
           </div>
           <button type="submit" id="btnEnviarContacto" class="btn-primary">Enviar Mensaje por Correo</button>
         </form>
-        <button class="btn-whatsapp" onclick="window.open('https://wa.me/5210000000000?text=Hola%20EcoCalc%20Solar,%20quisiera%20asesoría%20técnica', '_blank')">
-          💬 Contactar directo por WhatsApp
-        </button>
         <div id="contactSuccess" style="display:none; margin-top:14px; background:#f0fdf4; color:#15803d; padding:12px; border-radius:8px; text-align:center; font-weight:600;">
           ✅ ¡Mensaje enviado correctamente!
         </div>
         <div id="contactError" style="display:none; margin-top:14px; background:#fef2f2; color:#b91c1c; padding:12px; border-radius:8px; text-align:center; font-weight:600;">
-          ⚠️ Configura tu Access Key de Web3Forms en el código o usa el botón de WhatsApp.
+          ⚠️ No se pudo enviar el mensaje. Revisa que tu Access Key de Web3Forms esté bien pegada.
         </div>
       </div>
     </section>
