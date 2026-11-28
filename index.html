@@ -769,32 +769,56 @@
         </div>
       </div>
 
-      <!-- COTIZADOR RÁPIDO CON WHATSAPP -->
+      <!-- COTIZADOR RÁPIDO CON ENVÍO DIRECTO A CORREO -->
       <div class="card" style="max-width: 650px; margin: 0 auto;">
-        <h3 style="margin-bottom: 14px;">📲 Cotizador Rápido y Agendamiento por WhatsApp</h3>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Servicio requerido:</label>
-            <select id="cotServicio" onchange="actualizarCotizacion()">
-              <option value="Mantenimiento preventivo y lavado|650">Mantenimiento y lavado ($650 MXN aprox.)</option>
-              <option value="Reparación de fuga y cambio de empaques|550">Reparación de fugas ($550 MXN aprox.)</option>
-              <option value="Cambio de ánodo de magnesio + purga|750">Cambio de ánodo + purga ($750 MXN aprox.)</option>
-              <option value="Instalación de equipo nuevo|1800">Instalación de equipo ($1,800 MXN aprox.)</option>
-            </select>
+        <h3 style="margin-bottom: 14px;">📩 Cotizador Rápido y Agendamiento por Correo</h3>
+        <form id="cotizadorForm" onsubmit="enviarCotizacionCorreo(event)">
+          <!-- Usa la misma Access Key de Web3Forms que en Contacto -->
+          <input type="hidden" name="access_key" value="TU_ACCESS_KEY_AQUI">
+          <input type="hidden" name="subject" value="Nueva Cotización de Servicio - EcoCalc Solar">
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Servicio requerido:</label>
+              <select id="cotServicio" name="servicio" onchange="actualizarCotizacion()">
+                <option value="Mantenimiento y lavado ($650 MXN aprox.)|650">Mantenimiento y lavado ($650 MXN aprox.)</option>
+                <option value="Reparación de fugas ($550 MXN aprox.)|550">Reparación de fugas ($550 MXN aprox.)</option>
+                <option value="Cambio de ánodo + purga ($750 MXN aprox.)|750">Cambio de ánodo + purga ($750 MXN aprox.)</option>
+                <option value="Instalación de equipo ($1,800 MXN aprox.)|1800">Instalación de equipo ($1,800 MXN aprox.)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Fecha deseada:</label>
+              <input type="date" id="cotFecha" name="fecha_deseada" required>
+            </div>
           </div>
-          <div class="form-group">
-            <label>Fecha deseada:</label>
-            <input type="date" id="cotFecha">
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Ciudad / Colonia (dureza de agua):</label>
+              <input type="text" id="cotZona" name="zona" required placeholder="Ej. Pachuca, Zona Plateada">
+            </div>
+            <div class="form-group">
+              <label>Tu correo para recibir la respuesta:</label>
+              <input type="email" name="correo_cliente" required placeholder="tu.correo@ejemplo.com">
+            </div>
           </div>
+
+          <div style="background: var(--bg-soft); padding: 12px; border-radius: 8px; text-align:center; font-weight:700; margin-bottom:12px;">
+            Estimado referencial: <span id="cotPrecioTexto" style="color:var(--accent); font-size:1.2rem;">$650 MXN</span>
+          </div>
+
+          <button type="submit" id="btnEnviarCotizacion" class="btn-primary">
+            📩 Enviar Cotización y Agendar por Correo
+          </button>
+        </form>
+
+        <div id="cotSuccess" style="display:none; margin-top:14px; background:#f0fdf4; color:#15803d; padding:12px; border-radius:8px; text-align:center; font-weight:600;">
+          ✅ ¡Cotización enviada! Revisaremos tu solicitud y te responderemos al correo.
         </div>
-        <div class="form-group">
-          <label>Ciudad / Colonia (para considerar dureza del agua):</label>
-          <input type="text" id="cotZona" placeholder="Ej. Pachuca, Zona Plateada">
+        <div id="cotError" style="display:none; margin-top:14px; background:#fef2f2; color:#b91c1c; padding:12px; border-radius:8px; text-align:center; font-weight:600;">
+          ⚠️ No se pudo enviar. Asegúrate de pegar tu Access Key de Web3Forms.
         </div>
-        <div style="background: var(--bg-soft); padding: 12px; border-radius: 8px; text-align:center; font-weight:700; margin-bottom:10px;">
-          Estimado referencial: <span id="cotPrecioTexto" style="color:var(--accent); font-size:1.2rem;">$650 MXN</span>
-        </div>
-        <button class="btn-whatsapp" onclick="enviarWhatsApp()">💬 Agendar y Enviar Cotización por WhatsApp</button>
       </div>
     </section>
 
@@ -1227,12 +1251,42 @@
       document.getElementById('cotPrecioTexto').textContent = `$${parseInt(val[1]).toLocaleString('es-MX')} MXN`;
     }
 
-    function enviarWhatsApp() {
-      const val = document.getElementById('cotServicio').value.split('|');
-      const fecha = document.getElementById('cotFecha').value || 'Por definir';
-      const zona = document.getElementById('cotZona').value || 'No especificada';
-      const msg = `Hola EcoCalc Solar, me interesa agendar:\n• Servicio: ${val[0]}\n• Estimado visto: $${val[1]} MXN\n• Fecha deseada: ${fecha}\n• Zona: ${zona}`;
-      window.open(`https://wa.me/5210000000000?text=${encodeURIComponent(msg)}`, '_blank');
+async function enviarCotizacionCorreo(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('btnEnviarCotizacion');
+      const successBox = document.getElementById('cotSuccess');
+      const errorBox = document.getElementById('cotError');
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando cotización...';
+      successBox.style.display = 'none';
+      errorBox.style.display = 'none';
+
+      const dataObj = Object.fromEntries(new FormData(form));
+      // Limpiamos el valor interno "|650" para que te llegue limpio al correo
+      if (dataObj.servicio) dataObj.servicio = dataObj.servicio.split('|')[0];
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(dataObj)
+        });
+        const result = await res.json();
+        if (result.success) {
+          successBox.style.display = 'block';
+          form.reset();
+          actualizarCotizacion();
+        } else {
+          errorBox.style.display = 'block';
+        }
+      } catch {
+        errorBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📩 Enviar Cotización y Agendar por Correo';
+      }
     }
 
     /* --- CHECKLIST PDF --- */
